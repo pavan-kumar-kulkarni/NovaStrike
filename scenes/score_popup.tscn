@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3 uid="uid://scorepopup001"]
+
+[ext_resource type="Script" path="res://scripts/score_popup.gd" id="1"]
+
+[node name="ScorePopup" type="Label"]
+offset_left = -30.0
+offset_top = -10.0
+offset_right = 30.0
+offset_bottom = 10.0
+script = ExtResource("1")

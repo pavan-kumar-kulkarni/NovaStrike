@@ -1,0 +1,37 @@
+[gd_scene load_steps=5 format=3 uid="uid://player001"]
+
+[ext_resource type="Script" path="res://scripts/player.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/bullet.tscn" id="2"]
+[ext_resource type="PackedScene" uid="uid://explosion001" path="res://scenes/explosion.tscn" id="3"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_player"]
+size = Vector2(36, 36)
+
+[node name="Player" type="Area2D" groups=["player"]]
+collision_layer = 1
+collision_mask = 6
+script = ExtResource("1")
+bullet_scene = ExtResource("2")
+explosion_scene = ExtResource("3")
+
+[node name="BodyLabel" type="Label" parent="."]
+offset_left = -20.0
+offset_top = -22.0
+offset_right = 20.0
+offset_bottom = 22.0
+theme_override_font_sizes/font_size = 32
+text = "🚀"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_player")
+
+[node name="Muzzle" type="Marker2D" parent="."]
+position = Vector2(0, -24)
+
+[node name="ShootCooldown" type="Timer" parent="."]
+wait_time = 0.18
+one_shot = true
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
